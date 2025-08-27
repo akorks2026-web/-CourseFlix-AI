@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الإدارة - CourseFlix AI</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <!-- صفحة تسجيل الدخول -->
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-shield-alt"></i>
+                <h2>لوحة تحكم الإدارة</h2>
+                <p>CourseFlix AI Admin Panel</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="adminUsername" placeholder="اسم المستخدم" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="adminPassword" placeholder="كلمة المرور" required>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- لوحة التحكم الرئيسية -->
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        <!-- الشريط العلوي -->
+        <header class="admin-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>CourseFlix AI - لوحة التحكم</span>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="viewSite()">
+                        <i class="fas fa-external-link-alt"></i>
+                        مشاهدة الموقع
+                    </button>
+                    <button class="btn btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        تسجيل الخروج
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="admin-layout">
+            <!-- القائمة الجانبية -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="nav-item active" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>لوحة المعلومات</span>
+                        </li>
+                        <li class="nav-item" data-section="courses">
+                            <i class="fas fa-book-open"></i>
+                            <span>إدارة الكورسات</span>
+                        </li>
+                        <li class="nav-item" data-section="categories">
+                            <i class="fas fa-tags"></i>
+                            <span>إدارة الفئات</span>
+                        </li>
+                        <li class="nav-item" data-section="translations">
+                            <i class="fas fa-language"></i>
+                            <span>إدارة الترجمة</span>
+                        </li>
+                        <li class="nav-item" data-section="cpa-links">
+                            <i class="fas fa-link"></i>
+                            <span>روابط CPA</span>
+                        </li>
+                        <li class="nav-item" data-section="ads">
+                            <i class="fas fa-ad"></i>
+                            <span>إدارة الإعلانات</span>
+                        </li>
+                        <li class="nav-item" data-section="testimonials">
+                            <i class="fas fa-star"></i>
+                            <span>آراء الطلاب</span>
+                        </li>
+                        <li class="nav-item" data-section="analytics">
+                            <i class="fas fa-chart-line"></i>
+                            <span>الإحصائيات</span>
+                        </li>
+                        <li class="nav-item" data-section="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>الإعدادات</span>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- المحتوى الرئيسي -->
+            <main class="main-content">
+                <!-- لوحة المعلومات -->
+                <section id="dashboard" class="content-section active">
+                    <div class="section-header">
+                        <h2><i class="fas fa-tachometer-alt"></i> لوحة المعلومات</h2>
+                        <p>نظرة عامة على أداء الموقع</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalVisitors">0</h3>
+                                <p>إجمالي الزوار</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalCourses">6</h3>
+                                <p>عدد الكورسات</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalCompletions">0</h3>
+                                <p>إكمال CPA اليوم</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-mouse-pointer"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="conversionRate">0%</h3>
+                                <p>معدل التحويل</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-charts">
+                        <div class="chart-container">
+                            <h3>إحصائيات الزوار (آخر 7 أيام)</h3>
+                            <canvas id="visitorsChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- إدارة الكورسات -->
+                <section id="courses" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-book-open"></i> إدارة الكورسات</h2>
+                        <button class="btn btn-primary" onclick="openAddCourseModal()">
+                            <i class="fas fa-plus"></i>
+                            إضافة كورس جديد
+                        </button>
+                    </div>
+
+                    <div class="courses-table">
+                        <table id="coursesTable">
+                            <thead>
+                                <tr>
+                                    <th>الصورة</th>
+                                    <th>اسم الكورس</th>
+                                    <th>الفئة</th>
+                                    <th>المدة</th>
+                                    <th>الطلاب</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- إدارة الفئات -->
+                <section id="categories" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-tags"></i> إدارة فئات الكورسات</h2>
+                        <button class="btn btn-primary" onclick="openAddCategoryModal()">
+                            <i class="fas fa-plus"></i>
+                            إضافة فئة جديدة
+                        </button>
+                    </div>
+
+                    <div class="categories-grid" id="categoriesGrid">
+                        <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                    </div>
+                </section>
+
+                <!-- إدارة الترجمة -->
+                <section id="translations" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-language"></i> إدارة الترجمة</h2>
+                        <p>إدارة المحتوى بلغتين - العربية والإنجليزية</p>
+                    </div>
+
+                    <div class="translation-controls">
+                        <h3><i class="fas fa-cogs"></i> أدوات التحكم</h3>
+                        <div class="controls-row">
+                            <div class="category-selector">
+                                <label>اختر القسم للترجمة:</label>
+                                <select id="translationCategory">
+                                    <!-- سيتم ملء الخيارات بواسطة JavaScript -->
+                                </select>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-secondary" onclick="addNewTranslationField()">
+                                    <i class="fas fa-plus"></i>
+                                    إضافة حقل جديد
+                                </button>
+                                <button class="btn btn-primary" onclick="saveTranslations()">
+                                    <i class="fas fa-save"></i>
+                                    حفظ الترجمات
+                                </button>
+                                <button class="btn btn-outline" onclick="importTranslations()">
+                                    <i class="fas fa-upload"></i>
+                                    استيراد
+                                </button>
+                                <button class="btn btn-outline" onclick="exportTranslations()">
+                                    <i class="fas fa-download"></i>
+                                    تصدير
+                                </button>
+                                <button class="btn btn-secondary" onclick="resetTranslations()">
+                                    <i class="fas fa-trash"></i>
+                                    إعادة تعيين
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="translation-management">
+                        <!-- عمود الترجمة العربية -->
+                        <div class="translation-column arabic">
+                            <h3>
+                                <i class="fas fa-flag"></i>
+                                🇸🇦 النسخة العربية
+                            </h3>
+                            <div id="arabicTranslations" class="translation-fields">
+                                <!-- سيتم ملء الحقول بواسطة JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- عمود الترجمة الإنجليزية -->
+                        <div class="translation-column english">
+                            <h3>
+                                <i class="fas fa-flag"></i>
+                                🇺🇸 English Version
+                            </h3>
+                            <div id="englishTranslations" class="translation-fields">
+                                <!-- سيتم ملء الحقول بواسطة JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="translation-preview">
+                        <div id="translationPreview">
+                            <!-- سيتم ملء المعاينة بواسطة JavaScript -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- روابط CPA -->
+                <section id="cpa-links" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-link"></i> إدارة روابط CPA</h2>
+                        <button class="btn btn-primary" onclick="openAddCpaModal()">
+                            <i class="fas fa-plus"></i>
+                            إضافة رابط CPA
+                        </button>
+                    </div>
+
+                    <div class="cpa-grid">
+                        <div class="cpa-card">
+                            <div class="cpa-header">
+                                <h3>Content Locker الرئيسي</h3>
+                                <span class="status active">نشط</span>
+                            </div>
+                            <div class="cpa-details">
+                                <p><strong>النوع:</strong> CPAGrip</p>
+                                <p><strong>الدفع:</strong> $2.5 للتحويل</p>
+                                <p><strong>معدل التحويل:</strong> 15.3%</p>
+                                <p><strong>الإكمالات اليوم:</strong> <span id="dailyCompletions">23</span></p>
+                                <input type="url" class="cpa-url" placeholder="رابط CPA" value="">
+                            </div>
+                            <div class="cpa-actions">
+                                <button class="btn btn-small btn-primary">تحديث</button>
+                                <button class="btn btn-small btn-secondary">إيقاف</button>
+                            </div>
+                        </div>
+                        
+                        <div class="cpa-card">
+                            <div class="cpa-header">
+                                <h3>نظام الحماية</h3>
+                                <span class="status active">نشط</span>
+                            </div>
+                            <div class="cpa-details">
+                                <p><strong>محاولات التجاهل:</strong> <span id="bypassAttempts">7</span></p>
+                                <p><strong>المحظورين:</strong> <span id="blockedUsers">2</span></p>
+                                <p><strong>معدل النجاح:</strong> 89.3%</p>
+                                <div class="protection-settings">
+                                    <label>
+                                        <input type="checkbox" checked> حماية من أدوات المطورين
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" checked> حماية من النقر الأيمن
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" checked> تتبع محاولات التجاهل
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="cpa-actions">
+                                <button class="btn btn-small btn-primary">حفظ الإعدادات</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- إدارة الإعلانات -->
+                <section id="ads" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-ad"></i> إدارة الإعلانات</h2>
+                        <button class="btn btn-primary" onclick="openAddAdModal()">
+                            <i class="fas fa-plus"></i>
+                            إضافة إعلان جديد
+                        </button>
+                    </div>
+
+                    <div class="ads-layout">
+                        <div class="ad-positions">
+                            <h3>مواضع الإعلانات</h3>
+                            <div class="position-list">
+                                <div class="position-item">
+                                    <div class="position-info">
+                                        <i class="fas fa-bullseye"></i>
+                                        <span>أعلى الصفحة الرئيسية</span>
+                                    </div>
+                                    <div class="position-controls">
+                                        <select class="ad-select">
+                                            <option value="">اختر إعلان</option>
+                                            <option value="banner1">بانر 1</option>
+                                            <option value="banner2">بانر 2</option>
+                                        </select>
+                                        <button class="btn btn-small btn-primary">حفظ</button>
+                                    </div>
+                                </div>
+                                <div class="position-item">
+                                    <div class="position-info">
+                                        <i class="fas fa-bullseye"></i>
+                                        <span>بين الكورسات</span>
+                                    </div>
+                                    <div class="position-controls">
+                                        <select class="ad-select">
+                                            <option value="">اختر إعلان</option>
+                                            <option value="banner1">بانر 1</option>
+                                            <option value="banner2">بانر 2</option>
+                                        </select>
+                                        <button class="btn btn-small btn-primary">حفظ</button>
+                                    </div>
+                                </div>
+                                <div class="position-item">
+                                    <div class="position-info">
+                                        <i class="fas fa-bullseye"></i>
+                                        <span>أسفل الصفحة</span>
+                                    </div>
+                                    <div class="position-controls">
+                                        <select class="ad-select">
+                                            <option value="">اختر إعلان</option>
+                                        </select>
+                                        <button class="btn btn-small btn-primary" onclick="saveAdPositionHandler(this, 'footer')">حفظ</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- آراء الطلاب -->
+                <section id="testimonials" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-star"></i> إدارة آراء الطلاب</h2>
+                        <button class="btn btn-primary" onclick="openAddTestimonialModal()">
+                            <i class="fas fa-plus"></i>
+                            إضافة رأي جديد
+                        </button>
+                    </div>
+
+                    <div class="testimonials-grid" id="testimonialsGrid">
+                        <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                    </div>
+                </section>
+
+                <!-- الإحصائيات -->
+                <section id="analytics" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-line"></i> تحليلات متقدمة</h2>
+                        <div class="date-filters">
+                            <select id="analyticsRange">
+                                <option value="today">اليوم</option>
+                                <option value="week">هذا الأسبوع</option>
+                                <option value="month">هذا الشهر</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3>أشهر الكورسات</h3>
+                            <canvas id="popularCoursesChart"></canvas>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>مصادر الزوار</h3>
+                            <canvas id="trafficSourcesChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- الإعدادات -->
+                <section id="settings" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-cog"></i> إعدادات الموقع</h2>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>الإعدادات العامة</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>عنوان الموقع</label>
+                                    <input type="text" value="CourseFlix AI">
+                                </div>
+                                <div class="form-group">
+                                    <label>وصف الموقع</label>
+                                    <textarea>Premium courses for free</textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                            </form>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3>إعدادات CPA</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>رابط CPA الافتراضي</label>
+                                    <input type="url" placeholder="https://...">
+                                </div>
+                                <div class="form-group">
+                                    <label>نص التحقق</label>
+                                    <input type="text" value="Complete human verification to access">
+                                </div>
+                                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- نوافذ منبثقة للإضافة والتعديل -->
+    
+    <!-- إضافة كورس جديد -->
+    <div id="addCourseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة كورس جديد</h3>
+                <span class="close" onclick="closeModal('addCourseModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addCourseForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>اسم الكورس</label>
+                            <input type="text" name="courseName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الفئة</label>
+                            <select name="courseCategory">
+                                <option value="ai">الذكاء الاصطناعي</option>
+                                <option value="marketing">التسويق</option>
+                                <option value="development">البرمجة</option>
+                                <option value="design">التصميم</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>وصف الكورس</label>
+                        <textarea name="courseDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>المدة (بالساعات)</label>
+                            <input type="number" name="courseDuration">
+                        </div>
+                        <div class="form-group">
+                            <label>عدد الطلاب</label>
+                            <input type="number" name="courseStudents">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>أيقونة الكورس</label>
+                        <select name="courseIcon">
+                            <option value="fas fa-robot">روبوت (AI)</option>
+                            <option value="fas fa-bullhorn">مكبر صوت (تسويق)</option>
+                            <option value="fas fa-code">كود (برمجة)</option>
+                            <option value="fas fa-paint-brush">فرشاة (تصميم)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>رابط CPA مخصص (اختياري)</label>
+                        <input type="url" name="courseCpaLink" placeholder="https://cpa-offer-link.com">
+                    </div>
+                    <div class="form-group">
+                        <label>رابط تحميل الكورس</label>
+                        <input type="url" name="courseDownloadLink" placeholder="https://drive.google.com/... أو رابط آخر" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">إضافة الكورس</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- إضافة رأي طالب -->
+    <div id="addTestimonialModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة رأي طالب جديد</h3>
+                <span class="close" onclick="closeModal('addTestimonialModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addTestimonialForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>اسم الطالب</label>
+                            <input type="text" name="studentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>التقييم</label>
+                            <select name="rating">
+                                <option value="5">5 نجوم</option>
+                                <option value="4">4 نجوم</option>
+                                <option value="3">3 نجوم</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>نص الرأي</label>
+                        <textarea name="testimonialText" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>الكورس</label>
+                        <select name="courseId">
+                            <option value="chatgpt-marketing">ChatGPT Marketing</option>
+                            <option value="ai-content">AI Content Creation</option>
+                            <option value="web-dev">Web Development</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">إضافة الرأي</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="admin-script.js"></script>
+</body>
+</html>

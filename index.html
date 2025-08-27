@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CourseFlix AI - Premium Courses, Unlocked for Free</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="user-manager.js"></script>
+    <script src="profile-manager.js"></script>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>CourseFlix AI</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="courses.html">All Courses</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div id="userMenu" class="user-menu" style="display: none;">
+                        <div class="user-info">
+                            <img id="userAvatar" class="user-avatar" src="" alt="User">
+                            <span id="userName">User</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="signOut()">Logout</button>
+                    </div>
+                    <div id="guestMenu" class="guest-menu">
+                        <a href="login.html" class="btn btn-outline">Sign In</a>
+                        <button class="btn btn-primary">Browse Courses</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Stop Paying. Start Learning. <span class="highlight">Premium Courses, Unlocked for Free.</span></h1>
+                <h3 class="hero-subtitle">Get unlimited access to our curated library of courses in AI, Marketing, and Content Creation. Your journey to mastery starts here.</h3>
+                <a href="courses.html" class="btn btn-hero">
+                    <i class="fas fa-rocket"></i>
+                    <span>Explore All Courses</span>
+                </a>
+                <p class="hero-disclaimer">No credit card required. 100% Free Access.</p>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-cards">
+                    <div class="floating-card card-1">
+                        <i class="fas fa-brain"></i>
+                        <span>AI Mastery</span>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Marketing</span>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fas fa-code"></i>
+                        <span>Development</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="trust-bar">
+        <div class="container">
+            <p class="trust-text">Trusted by learners from leading companies</p>
+            <div class="company-logos">
+                <div class="logo-item" data-company="google">
+                    <i class="fab fa-google"></i>
+                    <span>Google</span>
+                </div>
+                <div class="logo-item" data-company="meta">
+                    <i class="fab fa-meta"></i>
+                    <span>Meta</span>
+                </div>
+                <div class="logo-item" data-company="microsoft">
+                    <i class="fab fa-microsoft"></i>
+                    <span>Microsoft</span>
+                </div>
+                <div class="logo-item" data-company="hubspot">
+                    <i class="fas fa-chart-line"></i>
+                    <span>HubSpot</span>
+                </div>
+                <div class="logo-item" data-company="netflix">
+                    <i class="fab fa-netflix"></i>
+                    <span>Netflix</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Listing Section -->
+    <section id="courses" class="courses">
+        <div class="container">
+            <h2 class="section-title">Top 4 Featured Courses</h2>
+            <p class="section-subtitle">Handpicked premium courses selected by our experts</p>
+            <div class="courses-grid" id="featuredCoursesGrid">
+                <div class="course-card" data-course="chatgpt-marketing">
+                    <div class="course-image">
+                        <i class="fas fa-robot"></i>
+                        <span class="course-tag trending">Trending</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>The Complete ChatGPT Marketing Mastery</h3>
+                        <p>Master AI-powered marketing strategies and boost your business with ChatGPT automation techniques.</p>
+                        <div class="course-meta">
+                            <span class="duration"><i class="fas fa-clock"></i> 12 hours</span>
+                            <span class="students"><i class="fas fa-users"></i> 15,240 students</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card" data-course="ai-content-creation">
+                    <div class="course-image">
+                        <i class="fas fa-pen-fancy"></i>
+                        <span class="course-tag new">New</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>AI Content Creation Bootcamp</h3>
+                        <p>Create stunning content using AI tools and become a content creation powerhouse in any niche.</p>
+                        <div class="course-meta">
+                            <span class="duration"><i class="fas fa-clock"></i> 8 hours</span>
+                            <span class="students"><i class="fas fa-users"></i> 8,930 students</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card" data-course="full-stack-development">
+                    <div class="course-image">
+                        <i class="fas fa-laptop-code"></i>
+                        <span class="course-tag hot">Hot</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>Full-Stack Web Development 2024</h3>
+                        <p>Build modern web applications from scratch using the latest technologies and best practices.</p>
+                        <div class="course-meta">
+                            <span class="duration"><i class="fas fa-clock"></i> 25 hours</span>
+                            <span class="students"><i class="fas fa-users"></i> 22,150 students</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card" data-course="digital-marketing">
+                    <div class="course-image">
+                        <i class="fas fa-bullhorn"></i>
+                        <span class="course-tag trending">Trending</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>Complete Digital Marketing Strategy</h3>
+                        <p>Master SEO, social media, email marketing, and PPC to dominate the digital landscape.</p>
+                        <div class="course-meta">
+                            <span class="duration"><i class="fas fa-clock"></i> 18 hours</span>
+                            <span class="students"><i class="fas fa-users"></i> 31,890 students</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card" data-course="data-science">
+                    <div class="course-image">
+                        <i class="fas fa-chart-bar"></i>
+                        <span class="course-tag new">New</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>Data Science & Machine Learning</h3>
+                        <p>Learn Python, statistics, and ML algorithms to become a data science professional.</p>
+                        <div class="course-meta">
+                            <span class="duration"><i class="fas fa-clock"></i> 30 hours</span>
+                            <span class="students"><i class="fas fa-users"></i> 19,450 students</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Your Free Access in 3 Simple Steps</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Browse & Choose</h3>
+                    <p>Explore our library and select any course you want to master.</p>
+                    <div class="step-number">01</div>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Complete Quick Verification</h3>
+                    <p>To prevent bots and keep our platform free, complete a one-time human verification.</p>
+                    <div class="step-number">02</div>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Start Learning Instantly</h3>
+                    <p>Get immediate and unlimited access to your chosen course. It's that simple.</p>
+                    <div class="step-number">03</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Unlock Your Potential?</h2>
+                <p>Join thousands of learners who are upgrading their skills without breaking the bank.</p>
+                <a href="courses.html" class="btn btn-hero">
+                    <i class="fas fa-rocket"></i>
+                    <span>Explore All Courses</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>CourseFlix AI</span>
+                </div>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CourseFlix AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Course Modal -->
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Course Title</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>To access this premium course for free, please complete the human verification below:</p>
+                <div class="verification-placeholder">
+                    <i class="fas fa-shield-alt"></i>
+                    <p>Human Verification Required</p>
+                    <button class="btn btn-primary">Complete Verification</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

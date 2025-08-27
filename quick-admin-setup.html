@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعداد المدير السريع - CourseFlix AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #007BFF;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .user-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem 0;
+            text-align: right;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .user-card:hover {
+            border-color: #007BFF;
+            background: rgba(0, 123, 255, 0.1);
+        }
+
+        .user-card.selected {
+            border-color: #28a745;
+            background: rgba(40, 167, 69, 0.2);
+        }
+
+        .user-email {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #007BFF;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-info {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: #6c757d;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        .success {
+            background: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+
+        .error {
+            background: rgba(220, 53, 69, 0.2);
+            color: #ff6b6b;
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+
+        .instructions {
+            background: rgba(0, 123, 255, 0.1);
+            border: 1px solid rgba(0, 123, 255, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: right;
+        }
+
+        .instructions h3 {
+            color: #007BFF;
+            margin-bottom: 1rem;
+        }
+
+        .loading {
+            display: none;
+            margin: 1rem 0;
+        }
+
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid #007BFF;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ إعداد المدير السريع</h1>
+        
+        <div class="instructions">
+            <h3>📋 التعليمات:</h3>
+            <p><strong>مهم:</strong> يجب تسجيل الدخول أولاً بأحد الحسابات الموجودة قبل إعداد صلاحيات المدير.</p>
+        </div>
+
+        <!-- نموذج تسجيل الدخول -->
+        <div id="loginSection" class="diagnostic-section">
+            <h3>🔑 تسجيل الدخول</h3>
+            <form id="loginForm">
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: #b0b0b0;">البريد الإلكتروني:</label>
+                    <input type="email" id="loginEmail" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: white;" placeholder="مثال: akorks.b@gmail.com" required>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: #b0b0b0;">كلمة المرور:</label>
+                    <input type="password" id="loginPassword" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: white;" placeholder="أدخل كلمة المرور" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-bottom: 1rem;">
+                    تسجيل الدخول
+                </button>
+            </form>
+            <div id="loginStatus" style="color: #888; text-align: center; margin-top: 1rem;">
+                غير مسجل دخول
+            </div>
+        </div>
+
+        <div class="message success" id="successMessage"></div>
+        <div class="message error" id="errorMessage"></div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>جاري إعداد صلاحيات المدير...</p>
+        </div>
+
+        <div id="usersList">
+            <!-- سيتم ملؤها بـ JavaScript -->
+        </div>
+
+        <button type="button" class="btn" id="setupBtn" disabled onclick="setupAdmin()">
+            جعل هذا المستخدم مديراً
+        </button>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script>
+        let selectedUser = null;
+        let auth, db;
+
+        // المستخدمون الموجودون (من ملف JSON)
+        const existingUsers = [
+            {
+                uid: "0erjJ2GVomfrqakvPekK0Aiytem2",
+                email: "akorks.b@gmail.com",
+                displayName: "akorks",
+                lastSignIn: "2025-01-24"
+            },
+            {
+                uid: "GOQdP0GukmTU3dUrMTbpZQOyWi52", 
+                email: "akorks2023@gmail.com",
+                displayName: "Admin",
+                lastSignIn: "2025-01-24"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // تهيئة Firebase
+            if (typeof firebase !== 'undefined') {
+                auth = firebase.auth();
+                db = firebase.firestore();
+                console.log('🔥 Firebase تم تحميله بنجاح');
+                
+                // مراقبة حالة تسجيل الدخول
+                auth.onAuthStateChanged(function(user) {
+                    if (user) {
+                        console.log('👤 مستخدم مسجل:', user.email);
+                        document.getElementById('loginStatus').innerHTML = `✅ مسجل دخول: ${user.email}`;
+                        document.getElementById('loginStatus').style.color = '#28a745';
+                        document.getElementById('loginSection').style.display = 'none';
+                        
+                        // عرض قائمة المستخدمين
+                        displayUsers();
+                    } else {
+                        console.log('❌ غير مسجل دخول');
+                        document.getElementById('loginStatus').innerHTML = '❌ غير مسجل دخول';
+                        document.getElementById('loginStatus').style.color = '#ff6b6b';
+                        document.getElementById('usersList').innerHTML = '<p style="text-align: center; color: #888;">يجب تسجيل الدخول أولاً</p>';
+                        document.getElementById('setupBtn').disabled = true;
+                    }
+                });
+                
+                // معالج تسجيل الدخول
+                document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            } else {
+                showError('فشل في تحميل Firebase');
+            }
+        });
+
+        // معالج تسجيل الدخول
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                showError('يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            showLoading(true);
+            
+            try {
+                const userCredential = await auth.signInWithEmailAndPassword(email, password);
+                console.log('✅ تم تسجيل الدخول:', userCredential.user.email);
+                showSuccess('تم تسجيل الدخول بنجاح! 🎉');
+            } catch (error) {
+                console.error('خطأ في تسجيل الدخول:', error);
+                
+                let errorMessage = 'خطأ في تسجيل الدخول';
+                
+                switch (error.code) {
+                    case 'auth/user-not-found':
+                        errorMessage = 'لم يتم العثور على مستخدم بهذا البريد الإلكتروني';
+                        break;
+                    case 'auth/wrong-password':
+                        errorMessage = 'كلمة المرور غير صحيحة';
+                        break;
+                    case 'auth/invalid-email':
+                        errorMessage = 'بريد إلكتروني غير صحيح';
+                        break;
+                    default:
+                        errorMessage = error.message || 'خطأ غير متوقع';
+                }
+                
+                showError(errorMessage);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function displayUsers() {
+            const usersList = document.getElementById('usersList');
+            usersList.innerHTML = '';
+
+            existingUsers.forEach(user => {
+                const userCard = document.createElement('div');
+                userCard.className = 'user-card';
+                userCard.onclick = () => selectUser(user, userCard);
+                
+                userCard.innerHTML = `
+                    <div class="user-email">${user.email}</div>
+                    <div class="user-info">
+                        <strong>الاسم:</strong> ${user.displayName}<br>
+                        <strong>UID:</strong> ${user.uid}<br>
+                        <strong>آخر دخول:</strong> ${user.lastSignIn}
+                    </div>
+                `;
+                
+                usersList.appendChild(userCard);
+            });
+        }
+
+        function selectUser(user, cardElement) {
+            // إزالة التحديد من جميع البطاقات
+            document.querySelectorAll('.user-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // تحديد البطاقة المختارة
+            cardElement.classList.add('selected');
+            selectedUser = user;
+            
+            // تفعيل الزر
+            document.getElementById('setupBtn').disabled = false;
+            
+            console.log('تم اختيار المستخدم:', user.email);
+        }
+
+        async function setupAdmin() {
+            if (!selectedUser) {
+                showError('يرجى اختيار مستخدم أولاً');
+                return;
+            }
+
+            showLoading(true);
+
+            try {
+                // إنشاء/تحديث مستند المستخدم في Firestore
+                const userDoc = {
+                    uid: selectedUser.uid,
+                    email: selectedUser.email,
+                    displayName: selectedUser.displayName || selectedUser.email.split('@')[0],
+                    role: 'admin', // 👈 هذا هو المفتاح الرئيسي!
+                    photoURL: '',
+                    emailVerified: false,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    lastLoginAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    isActive: true,
+                    permissions: {
+                        manageUsers: true,
+                        manageCourses: true,
+                        manageContent: true,
+                        viewAnalytics: true,
+                        manageSettings: true
+                    }
+                };
+
+                await db.collection('users').doc(selectedUser.uid).set(userDoc, { merge: true });
+
+                console.log('✅ تم إعداد صلاحيات المدير للمستخدم:', selectedUser.email);
+                
+                showSuccess(`🎉 تم إعداد المدير بنجاح!
+                
+                📧 البريد الإلكتروني: ${selectedUser.email}
+                👤 الاسم: ${selectedUser.displayName}
+                🔑 الدور: مدير (Admin)
+                
+                يمكنك الآن تسجيل الدخول من لوحة الإدارة باستخدام:
+                البريد: ${selectedUser.email}
+                كلمة المرور: كلمة المرور التي استخدمتها عند إنشاء الحساب
+                
+                الرابط: https://courseflix-ai-5b804.web.app/admin.html`);
+
+                // تعطيل الزر
+                document.getElementById('setupBtn').disabled = true;
+                document.getElementById('setupBtn').textContent = 'تم الإعداد بنجاح ✅';
+
+            } catch (error) {
+                console.error('خطأ في إعداد المدير:', error);
+                showError('حدث خطأ: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            const errorDiv = document.getElementById('errorMessage');
+            
+            errorDiv.style.display = 'none';
+            successDiv.innerHTML = message.replace(/\n/g, '<br>');
+            successDiv.style.display = 'block';
+        }
+
+        function showError(message) {
+            const successDiv = document.getElementById('successMessage');
+            const errorDiv = document.getElementById('errorMessage');
+            
+            successDiv.style.display = 'none';
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        function showLoading(show) {
+            const loadingDiv = document.getElementById('loading');
+            const setupBtn = document.getElementById('setupBtn');
+            
+            loadingDiv.style.display = show ? 'block' : 'none';
+            setupBtn.disabled = show || !selectedUser;
+        }
+    </script>
+</body>
+</html>
